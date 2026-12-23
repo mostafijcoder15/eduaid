@@ -1,5 +1,7 @@
 # Eduaid
 
+**Live site:** https://eduaid.net/
+
 Eduaid is a web platform for an education and migration consultancy. It has a public marketing website, a student portal, an expert area, and a full admin CRM for leads, clients, invoices, accounts, and appointments.
 
 Built with **Laravel 5.5** (PHP), MySQL, Blade, and Laravel Mix (Webpack/Sass).
@@ -117,7 +119,7 @@ Admin permissions use roles and permissions from `zizaco/entrust`.
 - The repository tracks `vendor/` and `public/web`. Keep this in mind during updates.
 - `app/Http/Controllers/agent_list.php` and `routes/web1.php` are legacy files.
 - The `.env` file is ignored by git. Never commit real credentials to `.env.example` or code.
-- The live site URL in `.env.example` is `https://eduaid.net`.
+- The live site URL is https://eduaid.net/ (`APP_URL` in `.env`).
 
 ---
 
