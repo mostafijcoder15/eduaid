@@ -1,51 +1,218 @@
-<p align="center"><img src="https://laravel.com/assets/img/components/logo-laravel.svg"></p>
+# Eduaid
 
-<p align="center">
-<a href="https://travis-ci.org/laravel/framework"><img src="https://travis-ci.org/laravel/framework.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://poser.pugx.org/laravel/framework/license.svg" alt="License"></a>
-</p>
+Eduaid is a web platform for an education and migration consultancy. It has a public marketing website, a student portal, an expert area, and a full admin CRM for leads, clients, invoices, accounts, and appointments.
 
-## About Laravel
+Built with **Laravel 5.5** (PHP), MySQL, Blade, and Laravel Mix (Webpack/Sass).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel attempts to take the pain out of development by easing common tasks used in the majority of web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Features
 
-Laravel is accessible, yet powerful, providing tools needed for large, robust applications. A superb combination of simplicity, elegance, and innovation give you tools you need to build any application with which you are tasked.
+### Public website (`resources/views/site`, `App\Http\Controllers\Site`)
+- Home, about, contact, FAQ, blog and news pages
+- Courses, course groups, universities and countries
+- Migration information pages (skilled migration, business migration, etc.)
+- Case studies, gallery, knowledge base and occupation pages
+- Experts directory and expert profiles
+- "Ask an Agent" question form
+- Appointment booking form (offices and counsellors)
+- SEO fields per page, sitemap generation
 
-## Learning Laravel
+### Student portal (`/webstudent`)
+- Separate login and registration for students (`webstudent` guard)
+- Packages and plans, ask-an-agent answers
+- Document chat with agents (real-time via Pusher / `nahid/talk`)
+- Payment with PayPal or Stripe
 
-Laravel has the most extensive and thorough documentation and video tutorial library of any modern web application framework. The [Laravel documentation](https://laravel.com/docs) is thorough, complete, and makes it a breeze to get started learning the framework.
+### Expert area
+- Expert login, registration and password reset (`expert` guard)
 
-If you're not in the mood to read, [Laracasts](https://laracasts.com) contains over 900 video tutorials on a range of topics including Laravel, modern PHP, unit testing, JavaScript, and more. Boost the skill level of yourself and your entire team by digging into our comprehensive video library.
+### Admin CRM (`/crm`, `App\Http\Controllers\Admin`)
+- Authentication with roles and permissions (`zizaco/entrust`)
+- Leads, lead sources, lead statuses, lead documents and follow-ups
+- Clients, documents, document lists and offices
+- Appointments and calendar
+- Invoices, invoice items, PDF invoice generation (`barryvdh/laravel-dompdf`)
+- Accounts: account heads, expenses, journals, currencies, FCA
+- Courses, course groups, local universities, countries
+- CMS: pages, SEO, blogs, news, sliders, galleries, FAQs, notices, newsletters
+- Activity log, notifications, email and mail templates
+- File manager and rich text editor (`unisharp/laravel-filemanager`, CKEditor)
 
-## Laravel Sponsors
+### Payments
+- PayPal REST API (`paypal/rest-api-sdk-php`)
+- Stripe via `cartalyst/stripe-laravel`
+- Keys are read from environment variables (see `.env.example`)
 
-We would like to extend our thanks to the following sponsors for helping fund on-going Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](http://patreon.com/taylorotwell):
+### Search and integrations
+- Algolia search via Laravel Scout
+- Facebook Graph SDK and page feed
+- reCAPTCHA (`anhskohbo/no-captcha`)
+- SMS gateway (configured in `config/sms.php`)
 
-- **[Vehikl](http://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[British Software Development](https://www.britishsoftware.co)**
-- **[Styde](https://styde.net)**
-- [Fragrantica](https://www.fragrantica.com)
-- [SOFTonSOFA](https://softonsofa.com/)
+---
 
-## Contributing
+## Tech stack
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](http://laravel.com/docs/contributions).
+| Layer | Tools |
+|---|---|
+| Backend | PHP 7.x, Laravel 5.5 |
+| Database | MySQL (19 migrations, plus extra SQL files in `sql/`) |
+| Frontend | Blade, Bootstrap, jQuery, Vue, Laravel Mix |
+| Auth | Multi-guard (`web`, `webstudent`, `expert`, `webcustomer`, `api`), Entrust roles |
+| Payments | PayPal REST SDK, Stripe |
+| Search | Algolia (Laravel Scout) |
+| Realtime | Pusher, `nahid/talk` chat |
+| PDF | dompdf |
+| Images | Intervention Image |
 
-## Security Vulnerabilities
+PHP 8 is not supported by Laravel 5.5. Use PHP 7.0–7.4 (recommended 7.4) with Composer 1 or 2.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell at taylor@laravel.com. All security vulnerabilities will be promptly addressed.
+---
+
+## Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone git@github.com:mostafijcoder15/eduaid.git
+   cd eduaid
+   ```
+
+2. Install PHP dependencies:
+
+   ```bash
+   composer install
+   ```
+
+3. Create the environment file and app key:
+
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+4. Edit `.env` with your database and service credentials (see below).
+
+5. Create the database and import the schema. You can run the migrations:
+
+   ```bash
+   php artisan migrate
+   ```
+
+   Also import the extra SQL files in `sql/` if your database needs them:
+
+   ```bash
+   mysql -u <user> -p <database> < sql/appointment_notes.sql
+   mysql -u <user> -p <database> < sql/contact_messages.sql
+   mysql -u <user> -p <database> < sql/web_partners.sql
+   ```
+
+6. Install frontend assets (optional, only if you change JS/Sass):
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+7. Start the local server:
+
+   ```bash
+   php artisan serve
+   ```
+
+   On Windows you can run `serve.cmd`.
+
+---
+
+## Environment variables
+
+Set these in `.env`. Do not commit real keys or passwords.
+
+| Variable | Purpose |
+|---|---|
+| `APP_NAME`, `APP_ENV`, `APP_URL` | App name, environment and URL |
+| `APP_KEY` | Laravel encryption key (`php artisan key:generate`) |
+| `DB_CONNECTION`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | MySQL connection |
+| `MAIL_DRIVER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS` | Outgoing mail (SMTP, e.g. Mailjet) |
+| `STRIPE_KEY`, `STRIPE_SECRET` | Stripe publishable and secret keys |
+| `PAYPAL_CLIENT_ID`, `PAYPAL_SECRET`, `PAYPAL_MODE` | PayPal credentials (`mode` = `sandbox` or `live`) |
+| `ALGOLIA_APP_ID`, `ALGOLIA_SECRET`, `SCOUT_QUEUE` | Algolia search |
+| `PUSHER_APP_ID`, `PUSHER_APP_KEY`, `PUSHER_APP_SECRET`, `PUSHER_APP_CLUSTER` | Pusher realtime chat |
+| `FACEBOOK_CLIENT_ID`, `FACEBOOK_CLIENT_SECRET`, `FACEBOOK_REDIRECT` | Facebook login / feed |
+| `REDIS_*`, `CACHE_DRIVER`, `SESSION_DRIVER`, `QUEUE_DRIVER` | Cache, session and queue drivers |
+
+---
+
+## Routes
+
+- `routes/web.php` — public site, admin CRM (`/crm`), dashboard, lead webhooks
+- `routes/webstudent.php` — student portal (`/webstudent`)
+- `routes/expert.php` — expert area (not enabled in `RouteServiceProvider` right now)
+- `routes/api.php` — JSON API
+  - `GET /api/search` — site search
+  - `GET /api/v1/counsellor/{office_id}` — list active counsellors for an office
+  - `POST /api/v1/appointment` — create an appointment (validates input, sends mail and SMS)
+  - `POST /api/test123` — test lead hook
+
+Useful routes:
+
+- `/clc` — clears cache, view, route and config cache
+- `php artisan sitemap:generate` — writes `public/sitemap.xml`
+
+---
+
+## Project structure
+
+```
+app/
+  Console/Commands/      Custom artisan commands (sitemap)
+  Handlers/              File manager config handler
+  Helpers/               Global helper functions
+  Http/Controllers/
+    Admin/               CRM: leads, clients, invoices, accounts, CMS
+    Site/                Public website controllers
+    Web/                 Shared website modules (courses, blogs, experts...)
+    Auth/, WebAuth/      Admin and web user authentication
+    WebstudentAuth/      Student authentication
+    ExpertAuth/          Expert authentication
+    ApiController.php    Public JSON API
+    AddMoneyController.php  PayPal and Stripe payments
+  Mail/, Notifications/  Mailables and notifications
+  Model/                 Eloquent models (Admin/ contains CRM models)
+  User.php, Expert.php, Webstudent.php, Webcustomer.php  Auth models
+config/                  Laravel and package config
+database/migrations/     Database migrations
+resources/views/         Blade templates (admin, site, auth, emails)
+routes/                  Route files
+sql/                     Extra SQL files
+```
+
+---
+
+## Auth guards
+
+| Guard | Model | Area |
+|---|---|---|
+| `web` | `App\User` | Admin CRM (`/crm`) |
+| `webstudent` | `App\Webstudent` | Student portal (`/webstudent`) |
+| `expert` | `App\Expert` | Expert area |
+| `webcustomer` | `App\Webcustomer` | Web customers |
+| `api` | `App\User` | Token API |
+
+Admin permissions use roles and permissions from `zizaco/entrust`.
+
+---
+
+## Notes
+
+- The repository tracks `vendor/` and `public/web`. Keep this in mind during updates.
+- `app/Http/Controllers/agent_list.php` and `routes/web1.php` are legacy files.
+- The `.env` file is ignored by git. Never commit real credentials to `.env.example` or code.
+- The live site URL in `.env.example` is `https://eduaid.net`.
+
+---
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](http://opensource.org/licenses/MIT).
+This project is for the Eduaid platform. All rights reserved.
