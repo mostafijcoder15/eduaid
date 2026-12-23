@@ -1,0 +1,34 @@
+{
+    "name": "afrazahmad/clear-cached-data",
+    "description": "Clear all cached data i.e. views, config, routes etc",
+    "keywords": [
+        "afrazahmad",
+        "laravel-clear-all-cached-data"
+    ],
+    "homepage": "https://github.com/afrazahmmad/clear-all-cached-data",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Afraz Ahmad",
+            "email": "afrazahmad101.ca@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^7.0",
+        "illuminate/console": "~5.5.0|~5.6.0"
+
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "AfrazAhmad\\ClearAllCachedData\\": "src"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "AfrazAhmad\\ClearAllCachedData\\ClearAllCachedDataProvider"
+            ]
+        }
+    }
+}
